@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Digiicampus</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Digiicampus"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#f44336"><link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAC4ElEQVR4nO3cUW4TQRBFUYzY/5bNh5FloVyUEHd3xTlnAWA/XWo8P1yu1+sPeMvP0x+AucRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkH6d/gAfcbmc/gRP8kX+Z4PxcbxMEI8ev9TgUKbG8ZJNvOn+TedVMi+O75PFX25ffFIik+L4tlk8mpTImLcVZTyascaAyzFjiHEGnJDTl0MZ/3Z0n6NxKOM9zq10Lg5lvN+hrQ7FoYyPOrHYiTiU8X+277Y9DmV8xt719sahjM/buOHpV1kG2xiHs/Esu5bcFYcynmvLnh4rpC1xOBsrrF/V5SCtj8PZWGfxti4HSRykxXF4pqy2cmGXgyQOkjhIK+Pwg2OPZTu7HCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkFbGcb0u/MO5W7azy0ESB0kcpMVx+Nmx2sqFXQ6SOEjr4/BkWWfxti4HaUscjscK61d1OUi74nA8nmvLnhsvhz6eZdeSHiukvXE4Hp+3ccPtl0Mfn7F3vROPFX38n+27HfrNoY+POrHYuR+k+ni/Q1sdfVvRx3ucW+n0q6w+/u3oPr8O/t1/3L7/5XL6cwwz4J/N6ctxN2CLQWasMeBy3DkhP6ZkcTMpjptvm8ikLG7mxXFzX+rlK5nXxN3UOO4et3uZUAYH8Wh8HI++yKYvY8zbCvOIgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhIvwEzOl576URmmQAAAABJRU5ErkJggg==">
+<style>
+:root{--red:#f44336;--red2:#ff5252;--bg:#1c1c1e;--card:#262626;--gold:#e0c08a;--blue:#4a9fe0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff;overflow:hidden}
+.scr{position:fixed;inset:0;display:none;flex-direction:column;background:#fff;max-width:520px;margin:0 auto}
+.scr.on{display:flex}
+.body{flex:1;overflow-y:auto}
+/* splash */
+#splash{align-items:center;justify-content:center;background:#fff}
+.logo{width:96px;height:96px;background:#f00;border-radius:26px}
+#splash h2{margin-top:14px;font-weight:500;color:#222;font-size:22px}
+/* feed */
+.top{background:var(--red);color:#fff;display:flex;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px;gap:22px;font-size:22px}
+.top b{font-weight:400;letter-spacing:1px;flex:1;margin-left:6px}
+.post{padding:18px 16px 0;border-bottom:8px solid #f0f0f0}
+.ph{display:flex;gap:14px;align-items:flex-start}
+.ic{width:52px;height:52px;border-radius:12px;background:#7b2d7a;display:flex;align-items:center;justify-content:center;flex:none}
+.ic i{width:22px;height:26px;border:3px solid #fff;border-radius:4px;display:block;background:repeating-linear-gradient(#7b2d7a 0 4px,#fff 4px 6px);background-size:100% 12px;background-position:0 4px}
+.ph .t{color:var(--blue);font-size:17px;line-height:1.2}.ph .d{color:#888;font-size:15px;margin-top:4px}
+.post h3{font-size:19px;margin:20px 0 14px;line-height:1.2;font-weight:800}
+.post h3 u{color:#00897b}
+.post p{font-size:17px;line-height:1.6;margin-bottom:12px;color:#111}
+.vm{color:var(--blue);text-align:right;font-size:15px;margin:16px 0}
+.by{color:#888;font-size:15px;padding:6px 0 14px}.by a{color:var(--blue)}
+.sh{border-top:1px solid #e6e6e6;padding:14px 0;text-align:right;color:#888;font-size:16px}
+.circ{text-align:center;font-family:Georgia,serif;font-weight:700;margin:28px 0;font-size:19px;line-height:1.7}
+.bot{display:flex;border-top:1px solid #ddd;background:#fff;padding:10px 0 calc(8px + env(safe-area-inset-bottom,0px))}
+.bot div{flex:1;text-align:center;font-size:13px;color:#555}.bot .on{color:var(--red)}.sbx{background:#fff;border:1px solid #999;border-radius:8px;padding:20px 22px;color:#777;font-size:19px;margin-bottom:10px;letter-spacing:.3px}.sbx span{margin-right:20px;filter:grayscale(1)}.cr{background:#fff;border-radius:6px;padding:22px 38px 14px;margin-bottom:14px;box-shadow:0 1px 3px #0002}.cr h6{font-size:22px;font-weight:400;color:#222;line-height:1.15;letter-spacing:.3px}.cr p{font-size:18px;color:#666;line-height:1.1;margin-top:12px;letter-spacing:.2px}.cr b{font-weight:400}.L{color:#1a7fd0}.P{color:#5cb85c}
+.bot span{display:block;font-size:22px;margin-bottom:2px;filter:grayscale(1)}
+.fab{position:absolute;right:22px;bottom:90px;width:70px;height:70px;border-radius:50%;background:var(--red);color:#fff;font-size:44px;text-align:center;line-height:68px;box-shadow:0 4px 10px #0005}
+/* drawer */
+#shade{position:fixed;inset:0;background:#0007;display:none;z-index:5}
+#drawer{position:fixed;top:0;bottom:0;left:0;width:84%;max-width:440px;background:#fff;z-index:6;overflow-y:auto;transform:translateX(-102%);transition:.25s;padding:calc(20px + env(safe-area-inset-top,0px)) 16px 40px}
+#drawer.on{transform:none}
+.prof{background:#eaf1fb;border-radius:22px;padding:22px;display:flex;gap:16px;position:relative;margin:30px 0 16px}
+.av{width:100px;height:100px;border-radius:50%;background:#e2e2e2;flex:none;position:relative;overflow:hidden}
+.av:before{content:"";position:absolute;width:40px;height:40px;border-radius:50%;background:#9a9a9a;left:30px;top:22px}
+.av:after{content:"";position:absolute;width:76px;height:60px;border-radius:50%;background:#9a9a9a;left:12px;top:70px}
+.prof h4{font-size:24px;font-weight:500;color:#222}.prof small{display:block;color:#555;font-size:17px;line-height:1.25;margin-top:6px}
+.idb{position:absolute;right:14px;top:-10px;width:70px;height:70px;border-radius:50%;background:#fff;box-shadow:0 1px 6px #0003;text-align:center;line-height:70px;font-size:28px;filter:grayscale(1)}
+.sec{display:flex;justify-content:space-between;color:#555;font-size:17px;padding:20px 4px 10px;border-top:1px solid #ddd;margin-top:6px;letter-spacing:.3px}
+.it{display:flex;align-items:center;gap:22px;padding:16px 8px;font-size:21px;color:#333;letter-spacing:.4px}
+.it span{width:32px;text-align:center;filter:grayscale(1);font-size:24px}
+.bt{padding:8px 8px 8px 22px;font-size:21px;color:#333;display:flex;justify-content:space-between}.bt small{display:block;color:#888;font-size:18px}
+/* dark pages */
+.dk{background:var(--bg);color:#eee}
+.hd{background:var(--red2);color:#fff;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 0}
+.hd .r{display:flex;align-items:center;font-size:21px;gap:24px;height:44px}.hd .r b{font-weight:400;flex:1;text-align:center;margin-right:30px}
+.tabs{display:flex;margin-top:22px}.tabs div{flex:1;text-align:center;padding:14px 0 16px;font-size:20px;font-weight:600;color:#ffd0d0;border-bottom:4px solid transparent}
+.tabs .a{color:#fff;border-color:#fff;width:50%}
+.pad{padding:16px 18px 40px}
+.sel{border:1px solid #444;border-radius:16px;padding:20px;display:flex;justify-content:space-between;position:relative;color:#ddd;font-size:19px;margin-bottom:16px}
+.sel:before{content:"Select term";position:absolute;top:-10px;left:26px;background:var(--bg);color:#ff5252;font-size:15px;padding:0 6px;font-weight:600}
+.ov{background:#2e2923;border:1px solid #5b4d38;border-radius:20px;padding:22px;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.ov small{color:#aaa;font-size:16px;letter-spacing:.5px}.ov b{display:block;font-size:38px;color:var(--gold);margin:6px 0}
+.ring{width:80px;height:80px;border-radius:50%;border:7px solid var(--gold);border-left-color:#6b5c44;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:30px}
+.sc{background:var(--card);border:1px solid #333;border-radius:18px;padding:22px 22px 18px;margin-bottom:14px;display:flex;justify-content:space-between;gap:12px}
+.sc h5{font-size:22px;font-weight:600;color:#f1f1f1;letter-spacing:.3px}.sc .bar{height:9px;background:#333;border-radius:5px;margin:14px 0 14px;position:relative;width:100%}
+.sc .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--gold);border-radius:5px}.sc .bar i.rd{background:#ff5252}
+.sc small{color:#999;font-size:17px;letter-spacing:.4px}
+.pct{align-self:center;min-width:110px;text-align:center;padding:16px 10px;border-radius:14px;background:#3a3329;color:var(--gold);font-size:22px;font-weight:700;flex:none}
+.pct.rd{background:#3a2323;color:#ff5252}.pct.no{background:#333;color:#aaa}
+.l{flex:1;min-width:0}
+.rc{background:var(--card);border:1px solid #333;border-radius:18px;padding:22px;margin-bottom:16px}
+.rc h5{font-size:23px;font-weight:600;color:#f1f1f1}.rc p{color:#999;font-size:18px;margin:6px 0 18px;letter-spacing:.4px}
+.rc .m{display:flex;gap:40px;color:#999;font-size:17px;letter-spacing:.5px}.rc .m b{display:block;color:#ff5252;font-size:19px;margin-top:8px;letter-spacing:.8px}
+.decl{display:inline-block;color:#ff5252;border:1px solid #5a2a2a;background:#2e1f1f;padding:10px 16px;border-radius:12px;font-size:17px;font-weight:600;margin-bottom:16px}
+.rh{padding:6px 4px 4px}.rh h2{font-size:29px;font-weight:700;color:#f1f1f1;line-height:1.2}.rh p{color:#999;font-size:20px;margin:8px 0}
+.chip{display:inline-block;background:#2c2c2c;color:#bbb;padding:9px 16px;border-radius:10px;font-size:17px}
+.sg{background:#2e1f1f;border:1px solid #5a2a2a;border-radius:20px;padding:24px;display:flex;justify-content:space-between;align-items:center;margin:20px 0 16px;color:#aaa;font-size:20px;letter-spacing:1px}
+.sg b{display:block;font-size:40px;color:#ff5252;margin-top:8px}.sg .g{width:100px;height:100px;border-radius:50%;background:#4a2a2a;color:#ff5252;font-size:46px;text-align:center;line-height:100px;filter:none}
+.cg{display:inline-block;background:#2e1f1f;border-radius:14px;padding:22px 20px;color:#ff5252;margin-bottom:18px;font-size:28px;font-weight:700}.cg small{display:block;font-size:16px;color:#ff5252;font-weight:600;margin-top:4px}
+.ch{font-size:25px;font-weight:600;color:#f1f1f1;margin:14px 0}.ch small{color:#999;margin-left:8px;font-size:20px}
+.gd{min-width:120px;text-align:center;align-self:flex-start;padding:20px 10px;border-radius:14px;background:#3a2323;color:#ff5252;font-size:25px;font-weight:700;flex:none}
+.gd.gold{background:#3a3329;color:var(--gold)}.gd.grn{background:#2b3a31;color:#7fcf9a}.gd.gry{background:#33322f;color:#cfcfcf}
+.gd.pd{background:#33322f;color:#aaa;font-size:20px;font-weight:400;padding:12px 6px}
+.cc h5{font-size:23px;font-weight:600;color:#f1f1f1;line-height:1.25}.cc small{color:#999;font-size:18px;display:block;margin:6px 0 10px;letter-spacing:.5px}
+.tg{display:inline-block;background:#303030;color:#c4c4c4;border-radius:9px;padding:8px 13px;font-size:17px;margin-right:10px;font-weight:600;letter-spacing:.4px}
+.tg.bk{background:#2e1f1f;color:#ff5252;border:1px solid #5a2a2a}.sgo .tg.bk{color:#e0a040;background:#332a1c;border-color:#4d3d22}
+/* modal + editor */
+#modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:9}
+#modal div{background:#fff;border-radius:16px;padding:24px;width:82%;max-width:340px}
+#modal h4{font-size:20px;margin-bottom:14px}#modal input{width:100%;font-size:20px;padding:12px;border:1px solid #bbb;border-radius:10px;margin-bottom:14px}
+#modal .bs{display:flex;gap:10px;justify-content:flex-end}#modal button,.btn{font-size:16px;border:0;border-radius:10px;padding:12px 18px;background:var(--red);color:#fff;font-weight:600}#modal button.x{background:#eee;color:#333}
+#ed{background:#111;color:#eee}
+#ed h3{margin:22px 0 10px;color:#ff8a80}
+.er{display:flex;gap:6px;align-items:center;margin-bottom:8px;font-size:14px}.er span{flex:1;min-width:0}
+.er input{width:64px;padding:8px;background:#222;border:1px solid #555;color:#fff;border-radius:8px;font-size:15px}.er input.w{width:84px}
+.hint{color:#999;font-size:13px;margin-bottom:8px}
+.fc{background:#fff;border-radius:6px;padding:22px 24px;margin-bottom:14px;box-shadow:0 1px 4px #0003;position:relative}.fc h6{font-size:26px;font-weight:800;color:#222;line-height:1.1;letter-spacing:.3px;padding-right:12px}.fc p{font-size:22px;color:#555;line-height:1.1;margin:22px 140px 12px 0;letter-spacing:.3px}.fc em{font-style:normal;font-size:22px;color:#444;letter-spacing:.4px}.fc u{text-decoration:none;position:absolute;right:24px;top:46px;color:#4caf50;font-size:24px;letter-spacing:.5px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:22px;color:#444;padding:14px 0 8px;border-bottom:1px solid #ddd;background:#fff}.wk i{font-style:normal}
+#calG{flex:1;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(6,1fr);min-height:0}
+.dc{border-right:1px solid #ddd;border-bottom:1px solid #ddd;padding:6px 3px;overflow:hidden;text-align:center;font-size:23px;color:#111;min-width:0}.dc.o{color:#aaa}.dc.t b{display:inline-block;width:36px;height:36px;line-height:36px;border-radius:50%;background:#f44336;color:#fff;font-weight:400}
+.dc div{border:2px solid #3f5ea8;color:#3f5ea8;border-radius:8px;font-size:20px;text-align:left;padding:0 6px;margin-top:3px;line-height:26px;white-space:nowrap;overflow:hidden}.dc .g{background:#34b52e;border-color:#34b52e;color:#fff}.dc small{display:block;color:#888;font-size:20px;letter-spacing:1px;line-height:10px;margin-top:4px}
+</style></head><body>
+
+<div class="scr on" id="splash"><div class="logo"></div><h2>Digiicampus</h2></div>
+
+<div class="scr" id="feed">
+ <div class="top"><span id="mn">☰</span><b>REC</b><span class="fx">🔍</span><span class="fx">▦</span><span>🔔</span></div>
+ <div class="body tb" id="t0" style="position:relative">
+  <div class="post"><div class="ph"><div class="ic"><i></i></div><div><div class="t">THE CHANGEMAKERS - UG (B.E/B.Tech) 2025-2029 Batch</div><div class="d">14 Oct</div></div></div>
+   <h3>End Term Feedback for UG 03rd &amp; 05th Sem (academic year <u>2026-27</u>) is now active</h3>
+   <p><br>Dear Students,<br><br>This is to inform you that the End Term Feedback is now active in the Digii Campus Portal for the following...</p>
+   <div class="vm">View more</div><div class="by">Posted by <a>Dr. Gopinath S</a></div><div class="sh">⇪ Share</div></div>
+  <div class="post"><div class="ph"><div class="ic"><i></i></div><div><div class="t">THE CHANGEMAKERS - UG (B.E/B.Tech) 2025-2029 Batch</div><div class="d">29 Sep</div></div></div>
+   <h3>Mid Term Feedback (B.E./B.Tech. – 5th &amp; 3rd Semester) AY - <u>2026-27</u> ODD Semester is now active</h3>
+   <p>Dear Students,<br><br>This is to inform you that the Mid Term Feedback is now active in the Digii Campus Portal for the following...</p>
+   <div class="vm">View more</div><div class="by">Posted by <a>Dr. Gopinath S</a></div><div class="sh">⇪ Share</div></div>
+  <div class="post"><div class="ph"><div class="ic"><i></i></div><div><div class="t" style="margin-top:4px">REC</div><div class="d">30 Jul</div></div></div>
+   <h3>REC/PRL/<u>2026-27</u>/ODD-03 : CIRCULAR TO STUDENTS REG.USAGE OF MOBILE PHONES</h3>
+   <div class="circ">RAJALAKSHMI ENGINEERING COLLEGE,<br>THANDALAM<br><br><br><u>CIRCULAR</u>…</div>
+   <div class="by">Posted by <a>Ms. Latha Raman</a></div>
+   <div class="sh" style="text-align:left;padding:8px 0;font-size:15px"><span style="color:#111">1</span> Comment</div>
+   <div class="sh" style="text-align:right">💬 Comment &nbsp;&nbsp;&nbsp; ⇪ Share</div></div>
+ </div>
+ <div class="body tb" id="t1" style="display:none;background:#f0f0f0;padding:8px">
+ <div class="sbx"><span>🔍</span>Search by Course, class, Faculty...</div><div id="cl"></div></div>
+ <div class="body tb" id="t2" style="display:none;background:#efefef">
+  <div style="background:#fff;height:72px;text-align:right;padding:14px 22px;position:relative;box-shadow:0 1px 3px #0002"><span style="font-size:34px;color:#888;filter:grayscale(1)">⚟</span><i style="position:absolute;right:20px;top:14px;width:13px;height:13px;border-radius:50%;background:#f44336"></i></div>
+  <div style="text-align:center;padding:120px 30px 0;color:#666;font-size:22px;line-height:1.2;letter-spacing:.4px">
+  <svg width="210" height="170" viewBox="0 0 100 80" fill="none" stroke="#f44336" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 52V34a20 20 0 0 1 40 0v18"/><rect x="12" y="34" width="9" height="20" rx="4"/><rect x="79" y="34" width="9" height="20" rx="4"/><circle cx="50" cy="34" r="8"/><path d="M50 22v4M50 42v4M38 34h4M58 34h4M41 25l3 3M56 40l3 3M59 25l-3 3M44 40l-3 3"/><path d="M70 56v6q0 6-8 6H52"/><rect x="42" y="65" width="12" height="6" rx="3"/></svg>
+  <div style="margin-top:50px">All submitted and pending requests will be shown here.</div></div></div>
+ <div class="fab" id="fab">+</div>
+ <div class="bot"><div data-t="0" class="on"><span>📰</span>Feed</div><div data-t="1"><span>📖</span>Classroom</div><div data-t="2"><span>🛟</span>Help Center</div><div><span>⏰</span>Reminders</div></div>
+</div>
+
+<div id="shade"></div>
+<div id="drawer"></div>
+
+<div class="scr" id="fb" style="background:#f6f6f6">
+ <div class="top" style="padding-bottom:30px;padding-top:calc(40px + env(safe-area-inset-top,0px))"><span class="bk">←</span><b style="margin-left:24px;font-size:30px;letter-spacing:.5px">Feedback</b></div>
+ <div class="body" id="fbBody" style="padding:14px 14px 40px"></div></div>
+<div class="scr" id="cal" style="background:#fafafa">
+ <div class="top" style="padding-top:calc(36px + env(safe-area-inset-top,0px));padding-bottom:20px;gap:30px"><span class="bk">←</span><b style="margin-left:14px;font-size:32px">December</b><span style="font-size:24px;filter:grayscale(1) brightness(3)">▣</span><span>⚟</span><span>⋮</span></div>
+ <div class="wk"><i>S</i><i>M</i><i>T</i><i>W</i><i>T</i><i>F</i><i>S</i></div>
+ <div id="calG"></div></div>
+<div class="scr dk" id="acad">
+ <div class="hd"><div class="r"><span class="bk">←</span><b>Academics</b></div>
+  <div class="tabs"><div class="a">Current Term</div><div id="toRes">Exam Results</div></div></div>
+ <div class="body pad" id="acBody"></div>
+</div>
+
+<div class="scr dk" id="res">
+ <div class="hd"><div class="r"><span class="bk">←</span><b>Academics</b></div>
+  <div class="tabs"><div id="toCur">Current Term</div><div class="a" style="margin-left:0">Exam Results</div></div></div>
+ <div class="body pad" id="resBody"></div>
+</div>
+
+<div class="scr dk" id="term">
+ <div class="hd" style="padding-bottom:16px"><div class="r"><span class="bk">←</span><b>Term Result</b></div></div>
+ <div class="body pad" id="termBody"></div>
+</div>
+
+<div class="scr" id="ed">
+ <div class="hd" style="padding-bottom:14px"><div class="r"><span class="bk">←</span><b>Edit mode</b></div></div>
+ <div class="body pad" id="edBody"></div>
+</div>
+
+<div id="modal"><div><h4>Enter password</h4><input id="pw" type="password" inputmode="numeric" placeholder="Password"><div class="bs"><button class="x" id="pc">Cancel</button><button id="po">OK</button></div></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const C=(n,c,cr,g,b)=>({n,c,cr,g,b:!!b});
+const DEF={
+att:[["Engineering Graphics"],["Database Management Systems",58,88],["Object Oriented Programming using Java",67,92],["Python Programming Laboratory"],["Fundamentals of Data Science",70,91,1],["Linear Algebra and Calculus"],["Basic Electrical and Electronics Engineering"],["Digital Logic and Microprocessor"],["Data Structures"],["Discrete Mathematical Structures"],["Programming using C"],["Computer Architecture",40,60],["Design and Analysis of Algorithms",57,85],["Fourier series and Number theory",56,79],["Engineering Practices - Electrical and Electronics"]].map(a=>({n:a[0],a:a[1]??"",t:a[2]??"",r:!!a[3]})),
+sems:[
+{id:0,title:"B.E/B.Tech ACY 2025-26 ODD_1st Sem",sub:"UG 2025 BATCH SEM I EXAMINATIONS (ODD 2025-2026)",short:"B.E/B.Tech ACY 2025-26 ODD_1st Sem",dec:"01 Jun 2026",sgpa:"6.88",cgpa:"",courses:[C("Programming using C","GE23131",4,"U"),C("Basic Electrical and Electronics Engineering","EE23133",4,"U"),C("தமிழர் மரபு / Heritage of Tamils","GE23117",1,"C"),C("Technical Communication- I","HS23111",2,"B+"),C("Physics for Information Science","PH23132",4,"B"),C("Linear Algebra and Calculus","MA23111",4,"U"),C("Engineering Practices – Civil and Mechanical","GE23121",1,"S"),C("Indian Constitution and Freedom Movement","MC23111",0,"U")]},
+{id:1,title:"B.E/B.Tech ACY 2025-26 EVEN_2nd Sem",sub:"UG 2025 BATCH SEM II EXAMINATIONS (EVEN 2025-2026)",dec:"11 Aug 2026",sgpa:"6.5",cgpa:"6.8",courses:[C("Python Programming Laboratory","CS23221",2,"U*"),C("Data Structures","CS23231",5,"U"),C("Programming using C","GE23131",7,"U*",1),C("Digital Logic and Microprocessor","EC23232",4,"U*"),C("Basic Electrical and Electronics Engineering","EE23133",4,"U*",1),C("Environmental Science and Engineering","MC23112",0,"B"),C("தமிழரும் தொழில்நுட்பமும் / Tamils and Technology","GE23217",1,"C"),C("Technical Communication II","HS23221",1,"A"),C("Linear Algebra and Calculus","MA23111",4,"U",1),C("Discrete Mathematical Structures","MA23213",4,"U"),C("Engineering Practices - Electrical and Electronics","GE23122",1,"U*"),C("Engineering Graphics","GE23111",4,"U*"),C("Indian Constitution and Freedom Movement","MC23111",0,"C+",1)]},
+{id:2,title:"B.E/B.Tech ACY 2026-27 ODD_3rd Sem",sub:"UG 2025 BATCH SEM III EXAMINATIONS (ODD 2026-2027)",dec:"11 Nov 2026",sgpa:"",cgpa:"",s3:1,courses:[C("Python Programming Laboratory","CS25871",2,"B",1),C("Data Structures","CS25371",3,"B+",1),C("Computer Architecture","C623851",3,"A"),C("Design and Analysis of Algorithms","",6,"A"),C("Database Management Systems","C633209",6,"U"),C("Object Oriented Programming using Java","",6,"U"),C("Fundamentals of Data Science","CS238.92",6,"A"),C("Programming using C","F.315317",3,"Pending",1),C("Digital Logic and Microprocessor","C6135-16",4,"B",1),C("Basic Electrical and Electronics Engineering","",4,"B",1),C("Linear Algebra and Calculus","MA52131",4,"Pending",1),C("Discrete Mathematical Structures","MA92115",4,"B",1),C("Linear Algebra and Calculus","MA92151",4,"Pending",1),C("Discrete Mathematical Structures","MA23115",4,"B",1),C("Fourier series and Number theory","MA22111",4,"A",1),C("Engineering Graphics","MA22117",4,"Pending",1)]}
+]};
+let D;
+try{D=JSON.parse(localStorage.getItem("dcdata")||"null")}catch(e){}
+if(!D)D=JSON.parse(JSON.stringify(DEF));
+function save(){try{localStorage.setItem("dcdata",JSON.stringify(D))}catch(e){}}
+
+const stack=[];
+function show(id,push=true){document.querySelectorAll(".scr").forEach(s=>s.classList.remove("on"));$(id).classList.add("on");if(push)stack.push(id)}
+function back(){stack.pop();const p=stack[stack.length-1]||"feed";show(p,false)}
+document.addEventListener("click",e=>{if(e.target.classList.contains("bk"))back()});
+
+setTimeout(()=>{show("feed")},1800);
+
+/* tabs */
+const CL=[["Design Thinking and Innovation [GE23627]","Design Thinking and Innovation_CSE_2025_Practical_1","P"],["Low-Code Application Development using Zoho Creator [CB23F35]","Low-Code Application Development Using Zoho Creator_CSE_2025_Group_1","L"],["Low-Code Application Development using Zoho Creator [CB23F35]","Low-Code Application Development Using Zoho Creator_CSE_2025_Practical_1A","P"],["Operating Systems [CS23431]","Operating Systems_CSE_2025_Group_1","L"],["Operating Systems [CS23431]","Operating Systems_CSE_2025_Practical_1","P"],["Probability Statistics and Simulation [MA23435]","Probality Statistics and Simulation_CSE_2025_Group_1","L"],["Probability Statistics and Simulation [MA23435]","Probality Statistics and Simulation_CSE_2025_Practical_1A","P"],["Software Construction [CS23432]","Software Construction_CSE_2025_Group_1","L"],["Software Construction [CS23432]","Software Construction_CSE_2025_Practical_1A","P"]];
+$("cl").innerHTML=CL.map(c=>`<div class="cr"><h6>${c[0]}</h6><p>${c[1]} - <b class="${c[2]}">${c[2]=="L"?"LECTURE":"PRACTICAL"}</b></p></div>`).join("");
+document.querySelectorAll(".bot div[data-t]").forEach(d=>d.onclick=()=>{const t=d.dataset.t;
+ document.querySelectorAll(".bot div").forEach(x=>x.classList.remove("on"));d.classList.add("on");
+ document.querySelectorAll(".tb").forEach((b,i)=>b.style.display=i==t?"block":"none");
+ document.querySelectorAll(".fx").forEach(x=>x.style.display=t=="0"?"":"none");
+ $("fab").style.display=t=="1"?"none":"block"});
+const FB=[["B.E/B.Tech_25-26_Mid Term Feedback_2022 Batch_1st Sem","B.E/B.Tech ACY 2025-26 ODD_1st Sem","Nov 11, 05:00 pm"],["B.E/B.Tech_25-26_Mid Term Feedback_2025 Batch_2nd Sem","B.E/B.Tech ACY 2025-26 EVEN_2nd Sem","Apr 25, 05:00 pm"],["B.E/B.Tech_25-26_End Term Feedback_2025 Batch_2nd Sem","B.E/B.Tech ACY 2025-26 EVEN_2nd Sem","Jun 10, 05:00 pm"],["B.E/B.Tech_26-27_Mid Term Feedback_2025 Batch_3rd Sem","B.E/B.Tech ACY 2026-27 ODD_3rd Sem","Oct 06, 05:00 pm"],["B.E/B.Tech_26-27_End Term Feedback_2025 Batch_3rd Sem","B.E/B.Tech ACY 2026-27 ODD_3rd Sem","Oct 28, 05:00 pm"]];
+$("fbBody").innerHTML=FB.map(f=>`<div class="fc"><h6>${f[0]}</h6><p>${f[1]}</p><em>Ends on: ${f[2]}</em><u>SUBMITTED</u></div>`).join("");
+const EV={23:["Soft...","Low-...","Prob...","Oper..."],24:["Soft...","Low-...","Low-...","Prob..."],26:["Soft...","Soft...","Desi...","Desi..."],29:["Soft...","Soft...","Desi...","Desi..."],30:["Soft...","Low-...","Prob...","Oper..."],31:["Soft...","Low-...","Low-...","Prob..."]};
+(function(){const d=[29,30,...Array.from({length:31},(_,i)=>i+1),1,2,3,4,5,6,7,8,9];let h="";
+ d.forEach((n,i)=>{const o=(i<2||i>32);const ev=o?null:EV[n];
+  h+=`<div class="dc ${o?"o":""} ${!o&&n==26?"t":""}"><b>${n}</b>${ev?ev.map(x=>`<div>${x}</div>`).join("")+"<small>•••</small>":""}${!o&&n==25?'<div class="g">Chris...</div>':""}</div>`});
+ $("calG").innerHTML=h})();
+/* drawer */
+const G=[["Learning & Academics",[["🎓","Academics"],["📝","Feedback"],["💼","Placements"],["🪪","Admission Management"],["❓","Online Exam"],["🧾","Exam Enrollment"]]],["Campus Life",[["📅","Calendar"],["📁","Drive"],["🚪","Book a Venue"],["💵","Payments"],["🏢","Hostel"]]],["Others",[["📄","My Posts"],["🔖","Saved Posts"]]],["Categories",[["🎓","Academics"],["🗓️","Events"],["🌐","General"],["📰","News"],["📊","Questions"],["🤝","Colls"],["📢","Notice"]]]];
+let h=`<div class="prof"><div class="av"></div><div><h4>R JAI AKASH</h4><small>2nd year | Section CSE_Group_4</small><small>B.E. Computer Science and Engineering</small><small>Department of Computer Science and Engineering</small><small>2116250701252</small></div><div class="idb">🪪</div></div><div class="it" style="border-top:1px solid #ddd;border-bottom:1px solid #ddd;padding:22px 8px"><span>⇄</span>Switch Account</div>`;
+G.forEach(([t,l])=>{h+=`<div class="sec">${t}<span>⌄</span></div>`+l.map(([i,n])=>`<div class="it ${t=="Learning & Academics"&&n=="Academics"?"goAc":n=="Feedback"?"goFb":n=="Calendar"?"goCal":""}"><span>${i}</span>${n}</div>`).join("")});
+h+=`<div class="sec">Booths<span>⌄</span></div>`+[["Course","15 Booths"],["Programme","1 Booth"],["Department","1 Booth"],["college","1 Booth"],["others","5 Booths"]].map(b=>`<div class="bt"><div>${b[0]}<small>${b[1]}</small></div><span style="color:#999">⌄</span></div>`).join("")+
+`<div class="it"><span>👥</span>Join Other Booths</div><div class="sec"></div><div class="it"><span>❔</span>Digiicampus Support</div><div class="it"><span>⚙️</span>Settings</div><div class="it"><span>📄</span>Terms &amp; Conditions</div><div class="it" id="so"><span>🚪</span>Sign out</div>`;
+$("drawer").innerHTML=h;
+const od=()=>{$("drawer").classList.add("on");$("shade").style.display="block"},cd=()=>{$("drawer").classList.remove("on");$("shade").style.display="none"};
+$("mn").onclick=od;$("shade").onclick=cd;
+document.querySelector(".goAc").onclick=()=>{cd();renderAc();show("acad")};
+document.querySelector(".goFb").onclick=()=>{cd();show("fb")};
+document.querySelector(".goCal").onclick=()=>{cd();show("cal")};
+$("so").onclick=()=>{cd();$("pw").value="";$("modal").style.display="flex";$("pw").focus()};
+$("pc").onclick=()=>$("modal").style.display="none";
+$("po").onclick=()=>{if($("pw").value==="1234"){$("modal").style.display="none";renderEd();show("ed")}else{$("pw").value="";$("pw").placeholder="Wrong password";}};
+
+/* attendance */
+const pc=(a,t)=>(a/t*100).toFixed(2).replace(/\.?0+$/,"");
+function renderAc(){
+ let A=0,T=0;D.att.forEach(x=>{if(x.t!==""&&+x.t>0){A+=+x.a;T+=+x.t}});
+ let h=`<div class="sel"><span>B.E/B.Tech ACY 2026-27 ODD_3rd...</span><span>⌄</span></div><div class="ov"><div><small>Overall attendance</small><b>${T?pc(A,T):"-"}%</b><small>${A} of ${T} sessions attended</small></div><div class="ring">⚠</div></div>`;
+ D.att.forEach(x=>{const has=x.t!==""&&+x.t>0;const p=has?+(x.a/x.t*100):0;const rd=x.r;
+ h+=`<div class="sc"><div class="l"><h5>${x.n}</h5><div class="bar">${has?`<i class="${rd?"rd":""}" style="width:${Math.min(p,100)}%"></i>`:""}</div><small>${has?`${x.a} of ${x.t} sessions`:"No sessions yet"}</small></div><div class="pct ${has?(rd?"rd":""):"no"}">${has?pc(x.a,x.t)+"%":"–"}</div></div>`});
+ $("acBody").innerHTML=h;
+}
+$("toRes").onclick=()=>{renderRes();show("res",false);stack[stack.length-1]="res"};
+$("toCur").onclick=()=>{renderAc();show("acad",false);stack[stack.length-1]="acad"};
+
+function renderRes(){
+ $("resBody").innerHTML=`<div class="decl">⊘ ${D.sems.length} declared</div>`+D.sems.map(s=>`<div class="rc" data-i="${s.id}"><h5>${s.title}</h5><p>${s.sub}</p><div class="m"><div>Status<b>⊘ Result Declared</b></div><div>Declared<b style="color:#ddd;font-weight:500">📅 ${s.dec}</b></div></div></div>`).join("");
+ document.querySelectorAll(".rc").forEach(e=>e.onclick=()=>{renderTerm(+e.dataset.i);show("term")});
+}
+function gcls(s,g){if(g==="Pending")return"pd";if(s.s3)return g[0]=="A"?"grn":g=="U"?"gry":"gold";return g=="C+"?"gold":""}
+function renderTerm(i){
+ const s=D.sems[i];
+ let h=`<div class="rh"><h2>${s.title}</h2><p>${s.sub}</p><span class="chip">📅 ${s.s3?"Declared":"Declared"} ${s.dec}</span></div>`;
+ if(s.sgpa)h+=`<div class="sg"><div>SGPA<b>${s.sgpa}</b></div><div class="g">🎓</div></div>`;
+ if(s.cgpa)h+=`<div class="cg">${s.cgpa}<small>🎓 Term CGPA</small></div>`;
+ h+=`<div class="ch">📖 Courses <small>${s.courses.length}</small></div><div class="${s.s3?"sgo":""}">`;
+ s.courses.forEach(c=>{h+=`<div class="sc cc"><div class="l"><h5>${c.n}</h5>${c.c?`<small>${c.c}</small>`:'<div style="height:10px"></div>'}${c.b?'<span class="tg bk">⟳ Backlog</span>':""}<span class="tg">⌛ ${c.cr} credit${c.cr==1?"":"s"}</span></div><div class="gd ${gcls(s,c.g)}">${c.g==="Pending"?"◔<br>Pending":c.g}</div></div>`});
+ $("termBody").innerHTML=h+"</div>";
+}
+
+/* editor */
+function renderEd(){
+ let h=`<div class="hint">Changes save automatically on this device.</div><h3>Attendance (attended / total — leave blank for “No sessions yet”)</h3>`;
+ D.att.forEach((x,i)=>h+=`<div class="er"><span>${x.n}</span><input class="w" inputmode="numeric" data-k="a" data-i="${i}" value="${x.a}"><input class="w" inputmode="numeric" data-k="t" data-i="${i}" value="${x.t}"></div>`);
+ D.sems.forEach((s,i)=>{h+=`<h3>${s.title}</h3><div class="er"><span>SGPA</span><input class="w" data-s="${i}" data-k="sgpa" value="${s.sgpa}"></div>`;
+  if(i==1)h+=`<div class="er"><span>Term CGPA</span><input class="w" data-s="${i}" data-k="cgpa" value="${s.cgpa}"></div>`;
+  s.courses.forEach((c,j)=>h+=`<div class="er"><span>${c.n}</span><input data-s="${i}" data-j="${j}" data-k="g" value="${c.g}"><input data-s="${i}" data-j="${j}" data-k="cr" value="${c.cr}"></div>`)});
+ h+=`<div class="hint">Grade box, then credits. Type “Pending” for pending. 3rd sem SGPA is hidden if blank.</div><button class="btn" id="rs">Reset everything</button>`;
+ $("edBody").innerHTML=h;
+ document.querySelectorAll("#edBody input").forEach(e=>e.oninput=()=>{const d=e.dataset;
+  if(d.s===undefined){D.att[d.i][d.k]=e.value.trim()}
+  else if(d.j===undefined){D.sems[d.s][d.k]=e.value.trim()}
+  else{D.sems[d.s].courses[d.j][d.k]=d.k=="cr"?e.value.trim():e.value.trim()}
+  save()});
+ $("rs").onclick=()=>{D=JSON.parse(JSON.stringify(DEF));save();renderEd()};
+}
+</script></body></html>
